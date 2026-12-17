@@ -127,6 +127,26 @@ class TicketPricingTest {
     }
 
     @Test
+    @DisplayName("finalPrice: шинж чанар — бүх хүчинтэй оролт дээр спекийн томьёо ба инвариантууд")
+    void finalPricePropertiesHoldForAllValidInputs() {
+        for (int age = 0; age <= 120; age++) {
+            int base = tp.basePrice(age);
+            for (int groupSize = 1; groupSize <= 20; groupSize++) {
+                int weekday = tp.finalPrice(age, false, groupSize);
+                int weekend = tp.finalPrice(age, true, groupSize);
+                int expectedWeekday = groupSize >= 10 ? base * 85 / 100 : base;
+                int surcharged = base * 120 / 100;
+                int expectedWeekend = groupSize >= 10 ? surcharged * 85 / 100 : surcharged;
+                String at = "age=" + age + ", groupSize=" + groupSize;
+                assertEquals(expectedWeekday, weekday, at);
+                assertEquals(expectedWeekend, weekend, at);
+                assertTrue(weekday >= 0 && weekday <= weekend, "сөрөг биш, weekend >= weekday: " + at);
+                assertTrue(weekday <= base, "бүлгийн үнэ суурь үнээс их биш: " + at);
+            }
+        }
+    }
+
+    @Test
     @DisplayName("finalPrice: хүчингүй нас basePrice-аас дамжина (T22)")
     void finalPriceRejectsInvalidAge() {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(121, false, 1));
