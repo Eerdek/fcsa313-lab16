@@ -105,6 +105,8 @@ class TicketPricingTest {
         "12, true, 1, 6000",
         "70, true, 1, 4800",
         "3, true, 1, 0",
+        "5, true, 1, 0",
+        "6, true, 1, 6000",
         "30, false, 1, 10000",
         "30, false, 9, 10000",
         "30, false, 10, 8500",
