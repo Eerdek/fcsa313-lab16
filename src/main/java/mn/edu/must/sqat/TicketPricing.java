@@ -52,7 +52,7 @@ public final class TicketPricing {
         }
         int price = basePrice(age);
         if (weekend) {
-            price = price + price / 20;
+            price = price * 120 / 100;
         }
         if (groupSize >= 10) {
             price = price * 85 / 100;
